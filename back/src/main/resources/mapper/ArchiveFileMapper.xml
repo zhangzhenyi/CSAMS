@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csams.mapper.ArchiveFileMapper">
+
+    <resultMap id="BaseResultMap" type="com.csams.entity.ArchiveFile">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="volume_id" property="volumeId" jdbcType="BIGINT"/>
+        <result column="file_no" property="fileNo" jdbcType="VARCHAR"/>
+        <result column="file_title" property="fileTitle" jdbcType="VARCHAR"/>
+        <result column="responsible" property="responsible" jdbcType="VARCHAR"/>
+        <result column="file_date" property="fileDate" jdbcType="DATE"/>
+        <result column="page_count" property="pageCount" jdbcType="INTEGER"/>
+        <result column="page_no" property="pageNo" jdbcType="VARCHAR"/>
+        <result column="file_type" property="fileType" jdbcType="VARCHAR"/>
+        <result column="storage_location" property="storageLocation" jdbcType="VARCHAR"/>
+        <result column="remark" property="remark" jdbcType="VARCHAR"/>
+        <result column="sort" property="sort" jdbcType="INTEGER"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="create_by" property="createBy" jdbcType="VARCHAR"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="update_by" property="updateBy" jdbcType="VARCHAR"/>
+        <result column="deleted" property="deleted" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <select id="selectByVolumeId" resultMap="BaseResultMap">
+        SELECT * FROM archive_file
+        WHERE deleted = 0
+        AND volume_id = #{volumeId}
+        ORDER BY sort ASC
+    </select>
+
+</mapper>

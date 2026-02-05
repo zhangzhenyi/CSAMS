@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.csams.mapper.ArchiveVolumeMapper">
+
+    <resultMap id="BaseResultMap" type="com.csams.entity.ArchiveVolume">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="volume_no" property="volumeNo" jdbcType="VARCHAR"/>
+        <result column="volume_title" property="volumeTitle" jdbcType="VARCHAR"/>
+        <result column="year" property="year" jdbcType="VARCHAR"/>
+        <result column="retention_code" property="retentionCode" jdbcType="VARCHAR"/>
+        <result column="security_code" property="securityCode" jdbcType="VARCHAR"/>
+        <result column="type_id" property="typeId" jdbcType="BIGINT"/>
+        <result column="catalog_id" property="catalogId" jdbcType="BIGINT"/>
+        <result column="project_id" property="projectId" jdbcType="BIGINT"/>
+        <result column="section" property="section" jdbcType="VARCHAR"/>
+        <result column="unit_project" property="unitProject" jdbcType="VARCHAR"/>
+        <result column="division_project" property="divisionProject" jdbcType="VARCHAR"/>
+        <result column="item_project" property="itemProject" jdbcType="VARCHAR"/>
+        <result column="file_count" property="fileCount" jdbcType="INTEGER"/>
+        <result column="page_count" property="pageCount" jdbcType="INTEGER"/>
+        <result column="archive_date" property="archiveDate" jdbcType="DATE"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+        <result column="remark" property="remark" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="create_by" property="createBy" jdbcType="VARCHAR"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="update_by" property="updateBy" jdbcType="VARCHAR"/>
+        <result column="deleted" property="deleted" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <select id="selectVolumePage" resultMap="BaseResultMap">
+        SELECT * FROM archive_volume
+        <where>
+            deleted = 0
+            <if test="volumeNo != null and volumeNo != ''">
+                AND volume_no LIKE CONCAT('%', #{volumeNo}, '%')
+            </if>
+            <if test="volumeTitle != null and volumeTitle != ''">
+                AND volume_title LIKE CONCAT('%', #{volumeTitle}, '%')
+            </if>
+            <if test="typeId != null">
+                AND type_id = #{typeId}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectMaxSeqByYear" resultType="java.lang.Integer">
+        SELECT COALESCE(MAX(CAST(SUBSTRING(volume_no, 5) AS UNSIGNED)), 0) AS max_seq
+        FROM archive_volume
+        WHERE deleted = 0
+        AND volume_no LIKE CONCAT(#{year}, '%')
+    </select>
+
+</mapper>
